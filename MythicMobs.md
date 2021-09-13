@@ -1,0 +1,69 @@
+# MythicMobs Custom AI Goals
+
+This page will document all custom MythicMobs AI goals.
+
+Time units, unless specified otherwise, are measured in ticks. One tick is equal to 1/20 of a second in real time, if the server is running at optimal speed (TPS). Distances, unless specified otherwise, are measured in squared blocks. To convert squared to non-squared units, take the square root of the value. 
+
+## Goal categories
+
+Goal categories define sets of shared parameters. They cannot be applied to mobs directly, but are used here to avoid duplicating parameter descriptions. 
+
+### **`Player Targeting`**
+
+"Player Targeting" goals target living players in the current Zombies game. All goals that inherit from this use the following parameter(s): 
+
+* **retargetInterval** (integer): The number of ticks between each attempt to target a closer player. **Default**: 20
+
+***
+
+### **`Deviating`** (inherits `Player Targeting`)
+
+"Deviating" goals are goals which allow mobs to stop pathfinding a certain distance from the target. 
+
+* **targetDeviationSquared** (double): The squared number of blocks away from the target the mob will attempt to navigate to. The mob may not attempt to move closer than this distance, unless `requiresSight` is `true` and the mob has no LoS (line of sight) to the target. **Default**: 0.0
+
+* **requiresSight** (boolean): Whether or not LoS (line of sight) checks are performed (see `targetDeviationSquared`). **Default**: false
+
+***
+
+### **`Ranged`** (inherits `Deviating`)
+
+The `Ranged` category applies to goals which incorporate ranged attacks. Goals of this type can only be applied to mobs which are capable of making ranged attacks (including but not limited to witches and skeletons). 
+
+* **shootInterval** (int): The base number of ticks between attempts to make some sort of ranged attack. The observed value may be longer than this number, because some goals enforce additional cooldowns on making ranged attacks. 
+
+* **shootRangeSquared** (double): The maximum distance away from the target the mob may be in order to attempt a ranged attack. **Default**: 225.0
+
+## Concrete goals
+
+These are all named goals you may apply to actual mobs.
+
+### **`zombiesBreakWindow`**
+
+Causes zombies to escape a window before attacking players, if a window is present. 
+
+* **breakInterval** (integer): The number of ticks between each attempt made to break a window. **Default**: 20 
+
+* **breakCount** (integer): The number of window blocks broken per successful break attempt. **Default**: 1
+
+* **breakReachSquared** (double): The squared number of blocks away this entity must be from the center of a window in order to break it. **Default**: 9.0
+
+***
+
+### **`zombiesMeleeAttack`** (inherits `Deviating`)
+
+Basic melee attack, similar to that of a vanilla zombie but with unlimited range. 
+
+* **attackInterval** (integer): The number of ticks between attacks. **Default**: 10
+
+* **attackReachSquared** (integer): The squared number of blocks away from the target the mob must be in order to land attacks. **Default**: 2
+
+***
+
+### **`zombiesProjectileShoot`** (inherits `Ranged`)
+
+This goal is functionally the same used by pre-1.9 skeletons and witches. It has no parameters not inherited from `Ranged`. 
+
+### **`zombiesStrafeBowShoot`** (inherits `Ranged`)
+
+This goal is equivalent to 1.9+ skeleton AI (incorporates strafing and bow drawback animation). It need not be only applied to skeletons, at least in theory; but it still must only be applied to entities which are capable of making ranged attacks. 
