@@ -10,7 +10,7 @@ ZAP is split into a number of separate repositories, some of which are private a
 
 ## Links
 
-
+[MythicMobs](https://github.com/zapzombies/zap-commons/wiki/MythicMobs)
 
 
 
