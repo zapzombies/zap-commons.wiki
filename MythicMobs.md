@@ -30,7 +30,7 @@ Goal categories define sets of shared parameters. They cannot be applied to mobs
 
 The `Ranged` category applies to goals which incorporate ranged attacks. Goals of this type can only be applied to mobs which are capable of making ranged attacks (including but not limited to witches and skeletons). 
 
-* **shootInterval** (int): The base number of ticks between attempts to make some sort of ranged attack. The observed value may be longer than this number, because some goals enforce additional cooldowns on making ranged attacks. 
+* **shootInterval** (int): The base number of ticks between attempts to make some sort of ranged attack. The observed value may be longer than this number, because some goals enforce additional cooldowns on making ranged attacks. **Default**: 20
 
 * **shootRangeSquared** (double): The maximum distance away from the target the mob may be in order to attempt a ranged attack. **Default**: 225.0
 
