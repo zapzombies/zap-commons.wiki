@@ -22,7 +22,7 @@ Goal categories define sets of shared parameters. They cannot be applied to mobs
 
 * **targetDeviationSquared** (double): The squared number of blocks away from the target the mob will attempt to navigate to. The mob may not attempt to move closer than this distance, unless `requiresSight` is `true` and the mob has no LoS (line of sight) to the target. **Default**: 0.0
 
-* **requiresSight** (boolean): Whether or not LoS (line of sight) checks are performed (see `targetDeviationSquared`). **Default**: false
+* **requiresSight** (boolean): Whether or not LoS (line of sight) checks are performed (see `targetDeviationSquared`). Regardless if this is set to true or not, when `targetDeviationSquared` is less than 1, no LoS checks will be performed.* **Default**: true
 
 ***
 
