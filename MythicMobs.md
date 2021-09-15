@@ -20,7 +20,7 @@ Goal categories define sets of shared parameters. They cannot be applied to mobs
 
 "Deviating" goals are goals which allow mobs to stop pathfinding a certain distance from the target. 
 
-* **targetDeviationSquared** (double): The squared number of blocks away from the target the mob will attempt to navigate to. The mob may not attempt to move closer than this distance, unless `requiresSight` is `true` and the mob has no LoS (line of sight) to the target. **Default**: 0.0
+* **targetDeviationSquared** (double): The distance away from the target the mob will attempt to navigate to. The mob may not attempt to move closer than this distance, unless `requiresSight` is `true` and the mob has no LoS (line of sight) to the target. **Default**: 0.0
 
 * **requiresSight** (boolean): Whether or not LoS (line of sight) checks are performed (see `targetDeviationSquared`). Regardless if this is set to true or not, when `targetDeviationSquared` is less than 1, no LoS checks will be performed. **Default**: true
 
@@ -46,7 +46,7 @@ Causes zombies to escape a window before attacking players, if a window is prese
 
 * **breakCount** (integer): The number of window blocks broken per successful break attempt. **Default**: 1
 
-* **breakReachSquared** (double): The squared number of blocks away this entity must be from the center of a window in order to break it. **Default**: 9.0
+* **breakReachSquared** (double): The distance away this entity must be from the center of a window in order to successfully damage it. **Default**: 9.0
 
 ***
 
@@ -62,8 +62,8 @@ Basic melee attack, similar to that of a vanilla zombie but with unlimited range
 
 ### **`zombiesProjectileShoot`** (inherits `Ranged`)
 
-This goal is functionally the same used by pre-1.9 skeletons and witches. It has no parameters not inherited from `Ranged`. 
+This goal is functionally the same as is used by vanilla pre-1.9 skeletons and witches. It has no parameters not inherited from `Ranged`. 
 
 ### **`zombiesStrafeBowShoot`** (inherits `Ranged`)
 
-This goal is equivalent to 1.9+ skeleton AI (incorporates strafing and bow drawback animation). It need not be only applied to skeletons, at least in theory; but it still must only be applied to entities which are capable of making ranged attacks. 
+This goal is equivalent to 1.9+ skeleton AI (incorporates strafing and bow drawback animation). It need not be only applied to skeletons, at least in theory; but it still must only be applied to entities which are capable of making ranged attacks. Like `zombiesProjectileShoot`, it currently has no parameters of its own, but some may be added in the future.
