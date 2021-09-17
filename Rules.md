@@ -4,7 +4,7 @@ This page will include more detailed information about how our rules are applied
 
 This is the same document staff will use when determining what punishment to apply. 
 
-# Punishments 
+# About Punishments 
 
 ## Muting
 
