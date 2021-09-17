@@ -1,6 +1,8 @@
 # Welcome to the zap-commons wiki!
 
-Here, you will be able to find all public information about ZAP. This includes information about rules, contributing to the project, and lots of stuff that can't really be fit into Discord.
+Here, you will be able to find all public information about ZAP. This includes information about rules, contributing to the project, and lots of stuff that doesn't really fit in Discord.
+
+Someday, we may have our own website ;)
 
 ## Developer Information
 
