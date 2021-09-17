@@ -1,6 +1,6 @@
 # MythicMobs Custom AI Goals
 
-This page will document all custom MythicMobs AI goals.
+This page will document all custom MythicMobs features that we add. General documentation for MythicMobs can be found (here)[https://mythicmobs.net/manual/doku.php].
 
 Time units, unless specified otherwise, are measured in ticks. One tick is equal to 1/20 of a second in real time, if the server is running at optimal speed (TPS). Distances, unless specified otherwise, are measured in squared blocks. To convert squared to non-squared units, take the square root of the value. 
 
